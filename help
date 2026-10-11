@@ -21,5 +21,7 @@ operations.dev/packer                         - Command to run packer
 operations.dev/powerscale                     - Dell Powerscale OneFS
 operations.dev/powershell                     - Fix this stupid windows ssh Corrupted MAC on input
 operations.dev/repair                         - Hyperstore repair notes
+operations.dev/robots.txt                     - User-agent: *
+operations.dev/sitemap.xml                    - <?xml version="1.0" encoding="UTF-8"?>
 operations.dev/upgrade                        - Disables most auto repair things
 operations.dev/vmware                         - Upgrade vcenter on cli
