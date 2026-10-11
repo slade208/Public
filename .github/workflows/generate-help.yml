@@ -47,7 +47,8 @@ jobs:
               make-help.sh|colorize.sh) ;;
               # Scripts must ship byte-for-byte: colorize.sh would inject ANSI
               # escapes and the shell would choke on the very first line.
-              *.html|CNAME|README.md|*.sh|*.ps1) cp "$f" _site/ ;;
+              # robots.txt/sitemap.xml likewise - crawlers parse them raw.
+              *.html|CNAME|README.md|*.sh|*.ps1|robots.txt|sitemap.xml) cp "$f" _site/ ;;
               *) bash colorize.sh "$f" > "_site/$f" ;;
             esac
           done
