@@ -1,9 +1,58 @@
 ## github command line notes
+# Two programs: `git` is the version control tool and works with any host.
+# `gh` is GitHub's own add-on (login, clone by short name, watch Actions runs)
+# and only works with GitHub.
 
-git clone git@github.com:slade208/terraform-cloudflare.git
+## New computer: log in, check out, set user, modify, push
+# 1. Log in to GitHub (pick GitHub.com, then SSH or HTTPS, then web browser)
+gh auth login
+
+# 2. Check out the repo - makes a folder named after the repo
+gh repo clone slade208/terraform-cloudflare
+cd terraform-cloudflare
+
+# 3. Set your user (once per computer, needed before the first commit)
+git config --global user.name "Steve Yu"
+git config --global user.email "<the email on your GitHub account>"
+
+# 4. Modify the files, then see what changed
+git status
+git diff
+
+# 5. Commit and push
+git add .
+git commit -m "describe the change"
+git push origin main
+
+## Coming back to a computer later
+# Pick up changes pushed from elsewhere BEFORE editing
+git pull
+
+## Clone with plain git instead of gh
+# Same result as `gh repo clone`, but you pick the matching address yourself.
+# Use this form for hosts that are not GitHub.
+git clone git@github.com:slade208/terraform-cloudflare.git       # SSH
+git clone https://github.com/slade208/terraform-cloudflare.git   # HTTPS
+
+## SSH or HTTPS
+# SSH   - best on your own Linux host: set up once, no token to expire.
+# HTTPS - better on a shared computer (a fine-grained token can be limited to
+#         one repo and given an expiry) or where outgoing port 22 is blocked.
+# `gh auth login` sets up either one for you. SSH by hand:
+ssh-keygen -t ed25519 -C "name-of-this-computer"
+cat ~/.ssh/id_ed25519.pub     # paste into GitHub: Settings > SSH and GPG keys
+ssh -T git@github.com         # test - should greet you by username
+# Started with HTTPS and want SSH (no need to clone again):
+git remote set-url origin git@github.com:slade208/terraform-cloudflare.git
+
+## Watch a GitHub Actions run from the terminal
+# Run inside the repo folder after a push
+gh run watch
+gh run list
+
+## Work on a branch instead of main
 git checkout -b dc2node5
 git diff
 git add .
-git config --global user.name "Steve Yu"
 git commit -m "adding dns record for dc2node5"
 git push --set-upstream origin dc2node5
