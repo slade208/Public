@@ -15,6 +15,7 @@ operations.dev/iam_sourceip_example_cloudian  - IAM policy to only allow put obj
 operations.dev/ip                             - What is my IP - WAN, LAN, and which network am I on
 operations.dev/license                        - Cloudian license stuff
 operations.dev/logs                           - Kinda general hints for logs
+operations.dev/markdown                       - Markdown cheat sheet (GitHub, Obsidian, VS Code, Jupyter)
 operations.dev/obsidian                       - Obsidian cheat sheet
 operations.dev/osmigrate                      - Cloudian Centos to Rocky README
 operations.dev/packer                         - Command to run packer
